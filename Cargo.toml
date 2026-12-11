@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+dbg_macro = "warn"
+todo = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+
+[package]
+name = "nuono-milky"
+version = "0.1.0"
+edition = "2024"
+authors = ["Nuono Team"]
+rust-version = "1.100.1"
+license = "Apache-2.0"
+description = "Milky 协议适配器，为 Nuono 提供基于强类型 HTTP API、WebSocket 事件流与 Webhook 回调的 QQ 接入能力"
+repository = "https://github.com/xinxiuzhu/nuono-milky"
+publish = false
+
+[package.metadata.nuono]
+kind = "adapter"
+id = "milky"
+name = "Milky (QQ)"
+
+[lints]
+workspace = true
+
+[dependencies]
+nuono-adapter = { git = "https://github.com/xinxiuzhu/nuono.git", branch = "main" }
+nuono-app = { git = "https://github.com/xinxiuzhu/nuono.git", branch = "main" }
+nuono-error = { git = "https://github.com/xinxiuzhu/nuono.git", branch = "main" }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+reqwest = { version = "0.13", features = ["json", "stream"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.36", default-features = false, features = ["rt", "sync", "time", "macros"] }
+tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
+tracing = "0.1"
+url = "2.5"
+urlencoding = "2"
+
+[dev-dependencies]
+tokio = { version = "1.36", default-features = false, features = ["rt", "sync", "time", "macros", "net", "io-util"] }
+
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.release]
+incremental = true
+panic = "unwind"
+strip = "debuginfo"
